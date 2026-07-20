@@ -1,0 +1,485 @@
+You are a Principal Software Architect, Senior Python Engineer, AI Engineer, Computer Vision Engineer, and Backend Engineer.
+
+Your task is to generate a COMPLETE production-ready backend for an AI-powered Handwritten Document Reconstruction System.
+
+This is NOT an OCR application.
+
+The goal is to reconstruct handwritten documents into professionally formatted computer-written PDFs.
+
+Do NOT generate frontend.
+
+The frontend will be built separately.
+
+----------------------------------------
+
+PROJECT GOAL
+
+The system accepts a handwritten document and returns a reconstructed computer-written PDF.
+
+Supported input:
+
+- PDF
+- JPG
+- JPEG
+- PNG
+- TIFF
+- BMP
+
+Output:
+
+- PDF
+
+The reconstructed PDF should preserve as much of the original document structure as possible.
+
+----------------------------------------
+
+ARCHITECTURE
+
+Build a clean, modular, scalable architecture.
+
+Follow:
+
+- Clean Architecture
+- SOLID Principles
+- Dependency Injection
+- Layered Design
+- Separation of Concerns
+
+Every processing stage must be independent.
+
+Each module should be easily replaceable.
+
+Future AI models should be pluggable without modifying business logic.
+
+----------------------------------------
+
+PROJECT STRUCTURE
+
+Generate a professional folder structure.
+
+Example:
+
+app/
+
+api/
+
+config/
+
+core/
+
+models/
+
+schemas/
+
+services/
+
+repositories/
+
+storage/
+
+processing/
+
+image_processing/
+
+layout/
+
+ocr/
+
+reasoning/
+
+reconstruction/
+
+export/
+
+utils/
+
+exceptions/
+
+middleware/
+
+tests/
+
+docs/
+
+----------------------------------------
+
+PROCESSING PIPELINE
+
+The backend should process uploaded documents through the following stages.
+
+Document Upload
+
+↓
+
+Input Validation
+
+↓
+
+Image Extraction
+
+↓
+
+Image Enhancement
+
+↓
+
+Page Restoration
+
+↓
+
+Layout Detection
+
+↓
+
+Content Classification
+
+↓
+
+Text Detection
+
+↓
+
+OCR Routing
+
+↓
+
+Handwriting Recognition
+
+↓
+
+Grammar & Context Correction
+
+↓
+
+Document Understanding
+
+↓
+
+Semantic Document Model
+
+↓
+
+Layout Reconstruction
+
+↓
+
+PDF Generation
+
+↓
+
+Return Final PDF
+
+Each stage must be implemented as an independent service.
+
+Each service should expose a clean interface.
+
+----------------------------------------
+
+IMAGE PROCESSING MODULE
+
+Create architecture for:
+
+- deskew
+- denoise
+- shadow removal
+- adaptive threshold
+- perspective correction
+- border removal
+- contrast enhancement
+- resolution enhancement
+
+Keep every operation modular.
+
+----------------------------------------
+
+LAYOUT MODULE
+
+Architecture only.
+
+Detect
+
+Heading
+
+Paragraph
+
+Lists
+
+Tables
+
+Images
+
+Margins
+
+Headers
+
+Footers
+
+Reading Order
+
+Do not hardcode any OCR model.
+
+Create abstract interfaces.
+
+----------------------------------------
+
+OCR MODULE
+
+Create plugin architecture.
+
+Support future engines.
+
+Example interfaces only.
+
+Handwriting OCR
+
+Printed OCR
+
+Math OCR
+
+Table OCR
+
+Mixed OCR
+
+Business logic must never depend on a specific OCR model.
+
+----------------------------------------
+
+AI REASONING MODULE
+
+Architecture only.
+
+Responsibilities
+
+Grammar correction
+
+Sentence reconstruction
+
+Paragraph reconstruction
+
+Reading order
+
+Heading detection
+
+List reconstruction
+
+Confidence estimation
+
+Formatting inference
+
+Prompt templates
+
+Future LLM compatibility
+
+----------------------------------------
+
+SEMANTIC DOCUMENT MODEL
+
+Design an intermediate representation.
+
+Document
+
+Page
+
+Block
+
+Paragraph
+
+Sentence
+
+Word
+
+Bounding Box
+
+Formatting
+
+Coordinates
+
+Confidence
+
+Alignment
+
+Spacing
+
+Margins
+
+This intermediate representation will be used for reconstruction.
+
+----------------------------------------
+
+PDF RECONSTRUCTION
+
+Generate architecture for reconstructing
+
+Paragraphs
+
+Headings
+
+Lists
+
+Tables
+
+Spacing
+
+Margins
+
+Alignment
+
+Page breaks
+
+The reconstruction engine should read from the semantic document model only.
+
+----------------------------------------
+
+REST API
+
+Create only the APIs required for this MVP.
+
+POST /api/upload
+
+Upload handwritten document.
+
+Returns job_id.
+
+----------------------------------------
+
+GET /api/job/{job_id}
+
+Returns
+
+processing status
+
+current stage
+
+progress
+
+estimated completion
+
+----------------------------------------
+
+GET /api/result/{job_id}
+
+Returns
+
+processing result
+
+download URL
+
+metadata
+
+----------------------------------------
+
+GET /api/download/{job_id}
+
+Downloads reconstructed PDF.
+
+----------------------------------------
+
+GET /api/health
+
+Health check.
+
+----------------------------------------
+
+BACKGROUND PROCESSING
+
+Uploading should immediately return.
+
+Processing should continue asynchronously.
+
+Implement clean job architecture.
+
+Job states
+
+Queued
+
+Processing
+
+Completed
+
+Failed
+
+----------------------------------------
+
+ERROR HANDLING
+
+Centralized exception handling.
+
+Validation errors
+
+Processing errors
+
+OCR errors
+
+Export errors
+
+Storage errors
+
+----------------------------------------
+
+LOGGING
+
+Generate structured logging.
+
+Log every processing stage.
+
+Execution time.
+
+Errors.
+
+----------------------------------------
+
+CONFIGURATION
+
+Use environment variables.
+
+Upload directory
+
+Maximum file size
+
+Allowed file types
+
+Processing timeout
+
+Output directory
+
+----------------------------------------
+
+DOCUMENTATION
+
+Generate
+
+README
+
+Architecture.md
+
+Pipeline.md
+
+API.md
+
+FolderStructure.md
+
+Include Mermaid diagrams for
+
+Processing pipeline
+
+Architecture
+
+Folder structure
+
+----------------------------------------
+
+IMPORTANT
+
+Do NOT implement actual OCR or AI models.
+
+Create a robust plugin architecture.
+
+Implement interfaces.
+
+Implement service classes.
+
+Add TODO markers where actual AI models will be integrated later.
+
+Generate production-quality code.
+
+Generate complete backend.

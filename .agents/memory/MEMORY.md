@@ -1,0 +1,2 @@
+- [Python backend routing](python-backend-routing.md) — the Python FastAPI server lives in artifacts/doc-reconstructor, served via the api-server artifact at /api on port 8000.
+- [structlog PrintLogger](structlog-printlogger.md) — drop `add_logger_name` processor when using PrintLoggerFactory; it requires stdlib loggers with a `.name` attribute.

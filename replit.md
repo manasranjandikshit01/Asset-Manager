@@ -1,24 +1,24 @@
-# [Project name]
+# Handwritten Document Reconstruction System
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Accepts handwritten documents (PDF, JPG, PNG, TIFF, BMP) and reconstructs them as professionally formatted computer-written PDFs using a 15-stage AI processing pipeline.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `cd artifacts/doc-reconstructor && python run.py` — start the Python FastAPI server (port 8000)
+- `pip install -r artifacts/doc-reconstructor/requirements.txt` — install Python dependencies
+- `python -m pytest artifacts/doc-reconstructor/tests/ -v` — run API tests
+- `http://localhost:8000/docs` — Swagger UI (interactive API docs)
+- `http://localhost:8000/redoc` — ReDoc API docs
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Python 3.11, FastAPI, uvicorn
+- Pydantic v2 + pydantic-settings (config + validation)
+- structlog (structured JSON logging)
+- ReportLab (PDF generation)
+- Pillow (image handling)
+- asyncio (background job processing)
+- In-memory job repository (swap for DB-backed impl)
 
 ## Where things live
 
